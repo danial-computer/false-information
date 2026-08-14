@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>False Information — Universitas Padjadjaran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EA;
+    --paper-raised:#FCFAF3;
+    --ink:#211E1A;
+    --ink-soft:#5B5548;
+    --line:#D9D2BE;
+    --navy:#1F2A44;
+    --navy-soft:#3C4A6B;
+    --green:#1F6E4E;
+    --green-bg:#E8F1E6;
+    --red:#A93226;
+    --red-bg:#F6E6DD;
+    --amber:#A9711F;
+    --amber-bg:#F3ECD9;
+    --serif: 'Newsreader', Georgia, serif;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --sans: 'Inter', Arial, sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body{
+    background:
+      radial-gradient(circle at 15% 8%, rgba(31,42,68,0.04), transparent 45%),
+      radial-gradient(circle at 85% 92%, rgba(169,50,38,0.03), transparent 40%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    padding:48px 16px 80px;
+    min-height:100vh;
+    line-height:1.5;
+  }
+
+  .sheet{
+    max-width:640px;
+    margin:0 auto;
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    box-shadow: 0 1px 0 rgba(33,30,26,0.03), 0 20px 40px -28px rgba(33,30,26,0.35);
+    position:relative;
+  }
+
+  .sheet::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:6px;
+    background: repeating-linear-gradient(90deg, var(--navy) 0 18px, transparent 18px 26px);
+    opacity:0.85;
+  }
+
+  .masthead{
+    padding:28px 34px 22px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--navy-soft);
+    margin-bottom:10px;
+  }
+
+  .masthead h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:30px;
+    color:var(--navy);
+    letter-spacing:-0.01em;
+    margin-bottom:8px;
+  }
+
+  .masthead p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    max-width:50ch;
+  }
+
+  .note{
+    margin:22px 34px 4px;
+    padding:12px 16px;
+    background:var(--amber-bg);
+    border:1px dashed #C9AE72;
+    font-size:12.5px;
+    color:#6B5326;
+    line-height:1.55;
+  }
+
+  .note b{ color:#584318; }
+
+  form{ padding:6px 34px 30px; }
+
+  .field-row{
+    padding:24px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .field-row:last-of-type{ border-bottom:none; padding-bottom:8px; }
+
+  .field-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:12px;
+    flex-wrap:wrap;
+  }
+
+  .field-label{
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink);
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+
+  .field-number{
+    font-family:var(--mono);
+    font-size:11px;
+    color:#fff;
+    background:var(--navy);
+    width:20px;
+    height:20px;
+    border-radius:3px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+
+  /* Toggle switch */
+  .switch{
+    position:relative;
+    width:96px;
+    height:28px;
+    background:#E7E2D2;
+    border:1px solid var(--line);
+    border-radius:16px;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .switch .knob{
+    position:absolute;
+    top:2px; left:2px;
+    width:46px;
+    height:22px;
+    background:var(--navy);
+    border-radius:12px;
+    transition:transform 0.18s ease, background 0.18s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--mono);
+    font-size:9.5px;
+    font-weight:600;
+    color:#fff;
+    letter-spacing:0.02em;
+  }
+  .switch.is-off .knob{
+    transform:translateX(46px);
+    background:#8B8578;
+  }
+  .switch .labels{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 9px;
+    font-family:var(--mono);
+    font-size:9px;
+    color:var(--ink-soft);
+    pointer-events:none;
+  }
+  .switch .labels span:first-child{ opacity:0; }
+  .switch.is-off .labels span:first-child{ opacity:1; margin-left:2px; }
+  .switch:not(.is-off) .labels span:last-child{ opacity:0; }
+  .switch .labels span:last-child{ margin-left:auto; margin-right:1px;}
+
+  .field-input{
+    transition:opacity 0.15s ease;
+  }
+  .field-input.disabled{
+    opacity:0.4;
+    pointer-events:none;
+  }
+
+  .form-control{
+    width:100%;
+    padding:11px 13px;
+    font-size:13.5px;
+    font-family:var(--sans);
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .form-control::placeholder{ color:#A9A392; }
+  .form-control:focus{
+    outline:none;
+    border-color:var(--navy);
+    box-shadow:0 0 0 3px rgba(31,42,68,0.08);
+  }
+  .form-control:disabled{ background:#F1EEE3; }
+
+  /* Dropzone */
+  .dropzone{
+    border:1.5px dashed #C7C0AC;
+    border-radius:3px;
+    padding:20px 16px;
+    text-align:center;
+    background:#FBFAF4;
+    cursor:pointer;
+    position:relative;
+  }
+  .dropzone.drag{
+    border-color:var(--navy);
+    background:#EEF0F6;
+  }
+  .dropzone input[type="file"]{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    cursor:pointer;
+  }
+  .dropzone .dz-text{
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .dropzone .dz-text b{ color:var(--navy); font-weight:600; }
+  .dropzone .dz-sub{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:#A9A392;
+    margin-top:4px;
+  }
+
+  .btn-remove-img{
+    display:none;
+    margin-top:10px;
+    background:none;
+    border:1px solid var(--red);
+    color:var(--red);
+    padding:6px 12px;
+    font-size:11px;
+    font-weight:600;
+    border-radius:2px;
+    cursor:pointer;
+    font-family:var(--sans);
+  }
+  .btn-remove-img:hover{ background:var(--red-bg); }
+
+  .preview-wrap{
+    display:none;
+    margin-top:12px;
+    position:relative;
+  }
+  .preview-wrap img{
+    max-width:100%;
+    max-height:220px;
+    border:1px solid var(--line);
+    display:block;
+  }
+  .btn-remove-preview{
+    position:absolute;
+    top:8px; right:8px;
+    width:26px; height:26px;
+    background:rgba(33,30,26,0.65);
+    color:#fff;
+    border:none;
+    border-radius:50%;
+    font-size:15px;
+    cursor:pointer;
+    display:none;
+    align-items:center;
+    justify-content:center;
+  }
+  .btn-remove-preview:hover{ background:rgba(33,30,26,0.9); }
+
+  .err-msg{
+    display:none;
+    color:var(--red);
+    font-size:11.5px;
+    margin-top:8px;
+    font-family:var(--mono);
+  }
+
+  .btn-submit{
+    width:100%;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:15px 20px;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    border-radius:2px;
+    cursor:pointer;
+    margin-top:8px;
+    font-family:var(--sans);
+    transition:background 0.15s ease;
+  }
+  .btn-submit:hover{ background:#16203A; }
+  .btn-submit:active{ transform:translateY(1px); }
+
+  /* Result */
+  .result-section{
+    display:none;
+    padding:0 34px 32px;
+  }
+  .result-section.show{ display:block; }
+
+  .result-divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:26px 0 22px;
+  }
+  .result-divider::before,.result-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  .result-divider span{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  .stamp-wrap{
+    display:flex;
+    justify-content:center;
+    padding:6px 0 26px;
+  }
+
+  .stamp{
+    display:inline-block;
+    border:3px solid var(--red);
+    color:var(--red);
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:10px 22px;
+    transform:rotate(-4deg);
+    border-radius:4px;
+    position:relative;
+    background:
+      repeating-linear-gradient(115deg, rgba(169,50,38,0.05) 0 2px, transparent 2px 5px);
+  }
+  .stamp::before{
+    content:"";
+    position:absolute;
+    inset:5px;
+    border:1px solid var(--red);
+    border-radius:2px;
+  }
+  .stamp.fakta{ border-color:var(--green); color:var(--green); }
+  .stamp.fakta::before{ border-color:var(--green); }
+  .stamp.fakta{ background: repeating-linear-gradient(115deg, rgba(31,110,78,0.05) 0 2px, transparent 2px 5px); }
+  .stamp.menyesatkan{ border-color:var(--amber); color:var(--amber); }
+  .stamp.menyesatkan::before{ border-color:var(--amber); }
+  .stamp.menyesatkan{ background: repeating-linear-gradient(115deg, rgba(169,113,31,0.05) 0 2px, transparent 2px 5px); }
+
+  .result-details{
+    font-size:13px;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+  .result-details p{ margin-bottom:12px; }
+  .result-details strong{
+    color:var(--ink);
+    font-family:var(--mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    display:block;
+    margin-bottom:4px;
+  }
+  .result-details ul{
+    margin-left:18px;
+    margin-top:2px;
+  }
+  .result-details li{ margin-bottom:3px; }
+
+  .footer{
+    text-align:center;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.04em;
+    color:#A9A392;
+    margin-top:26px;
+  }
+
+  @media (max-width:480px){
+    .masthead h1{ font-size:24px; }
+    .sheet, form, .masthead, .note, .result-section{ padding-left:20px; padding-right:20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="masthead">
+    <div class="eyebrow">Pandaswara · Unit Periksa Fakta</div>
+    <h1>False Information</h1>
+    <p>Laporkan atau periksa informasi yang diduga tidak benar. Isi kolom yang tersedia bagi Anda — beri tanda "Tidak Ada" untuk melewati kolom yang kosong.</p>
+  </div>
+
+  <div class="note">
+    Geser sakelar ke <b>ADA</b> jika data tersedia, atau <b>TIDAK ADA</b> untuk melewati kolom. Minimal satu kolom harus berisi data.
+  </div>
+
+  <form id="formCek" novalidate>
+
+    <div class="field-row">
+      <div class="field-top">
+        <span class="field-label"><span class="field-number">1</span>Tangkapan Layar / Gambar</span>
+        <div class="switch" data-field="gambar" tabindex="0" role="switch" aria-checked="true">
+          <div class="labels"><span>TDK</span><span>ADA</span></div>
+          <div class="knob">ADA</div>
+        </div>
+      </div>
+      <div class="field-input" id="input-gambar">
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="gambar" accept="image/*">
+          <div class="dz-text"><b>Klik untuk unggah</b> atau seret gambar ke sini</div>
+          <div class="dz-sub">JPG · PNG · GIF · WEBP</div>
+        </div>
+        <div class="err-msg" id="errFile">FORMAT TIDAK DIDUKUNG — gunakan JPG, PNG, GIF, atau WebP.</div>
+        <div class="preview-wrap" id="previewWrap">
+          <img id="previewImg" src="" alt="Preview">
+          <button type="button" class="btn-remove-preview" id="btnRemovePreview">&times;</button>
+        </div>
+        <button type="button" class="btn-remove-img" id="btnRemoveImg">Hapus gambar</button>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-top">
+        <span class="field-label"><span class="field-number">2</span>Judul / Narasi Berita</span>
+        <div class="switch" data-field="judul" tabindex="0" role="switch" aria-checked="true">
+          <div class="labels"><span>TDK</span><span>ADA</span></div>
+          <div class="knob">ADA</div>
+        </div>
+      </div>
+      <div class="field-input" id="input-judul">
+        <input type="text" id="judul" placeholder="Tulis judul atau klaim berita..." class="form-control">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field-top">
+        <span class="field-label"><span class="field-number">3</span>Tautan / Link Berita</span>
+        <div class="switch" data-field="link" tabindex="0" role="switch" aria-checked="true">
+          <div class="labels"><span>TDK</span><span>ADA</span></div>
+          <div class="knob">ADA</div>
+        </div>
+      </div>
+      <div class="field-input" id="input-link">
+        <input type="url" id="link" placeholder="https://contoh-berita.com/artikel" class="form-control">
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">Periksa Sekarang</button>
+  </form>
+
+  <div class="result-section" id="resultSection">
+    <div class="result-divider"><span>Hasil Pemeriksaan</span></div>
+    <div class="stamp-wrap">
+      <div class="stamp hoax" id="stampBox">TERINDIKASI HOAKS</div>
+    </div>
+    <div class="result-details">
+      <p>
+        <strong>Ringkasan</strong>
+        <span id="ringkasan">Informasi pada klaim judul/link yang dimasukkan tidak sesuai dengan data resmi pemerintah maupun laporan berita dari sumber terpercaya.</span>
+      </p>
+      <p>
+        <strong>Rujukan Sumber</strong>
+        <ul id="rujukan">
+          <li>Arsip Penelusuran TurnBackHoax.id</li>
+          <li>Klarifikasi Resmi Lembaga Terkait</li>
+        </ul>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">PANDASWARA UNIT PERIKSA FAKTA © 2026 — UNIVERSITAS PADJADJARAN</div>
+</div>
+
+<script>
+  /* Toggle switches */
+  var fieldState = { gambar: 'ada', judul: 'ada', link: 'ada' };
+
+  document.querySelectorAll('.switch').forEach(function (sw) {
+    function toggle(){
+      var field = sw.dataset.field;
+      fieldState[field] = fieldState[field] === 'ada' ? 'tidak' : 'ada';
+      updateSwitch(field);
+    }
+    sw.addEventListener('click', toggle);
+    sw.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  function updateSwitch(field) {
+    var sw = document.querySelector('.switch[data-field="' + field + '"]');
+    var knob = sw.querySelector('.knob');
+    var inputWrap = document.getElementById('input-' + field);
+    var isOff = fieldState[field] === 'tidak';
+
+    sw.classList.toggle('is-off', isOff);
+    sw.setAttribute('aria-checked', String(!isOff));
+    knob.textContent = isOff ? 'TDK' : 'ADA';
+
+    if (isOff) {
+      inputWrap.classList.add('disabled');
+      inputWrap.querySelectorAll('input').forEach(function (inp) { inp.disabled = true; });
+      if (field === 'gambar') clearFile();
+    } else {
+      inputWrap.classList.remove('disabled');
+      inputWrap.querySelectorAll('input').forEach(function (inp) { inp.disabled = false; });
+    }
+  }
+
+  /* File preview + drag & drop */
+  var fileInput = document.getElementById('gambar');
+  var dropzone = document.getElementById('dropzone');
+  var btnRemoveImg = document.getElementById('btnRemoveImg');
+  var previewWrap = document.getElementById('previewWrap');
+  var previewImg = document.getElementById('previewImg');
+  var btnRemovePreview = document.getElementById('btnRemovePreview');
+  var errFile = document.getElementById('errFile');
+
+  var allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+
+  fileInput.addEventListener('change', function () { handleFile(this.files[0]); });
+
+  ['dragenter','dragover'].forEach(function(evt){
+    dropzone.addEventListener(evt, function(e){
+      e.preventDefault(); e.stopPropagation();
+      dropzone.classList.add('drag');
+    });
+  });
+  ['dragleave','drop'].forEach(function(evt){
+    dropzone.addEventListener(evt, function(e){
+      e.preventDefault(); e.stopPropagation();
+      dropzone.classList.remove('drag');
+    });
+  });
+  dropzone.addEventListener('drop', function(e){
+    var file = e.dataTransfer.files[0];
+    if(file){
+      var dt = new DataTransfer();
+      dt.items.add(file);
+      fileInput.files = dt.files;
+      handleFile(file);
+    }
+  });
+
+  function handleFile(file){
+    errFile.style.display = 'none';
+    if (!file) { hidePreview(); return; }
+
+    if (!allowedTypes.includes(file.type)) {
+      errFile.style.display = 'block';
+      fileInput.value = '';
+      hidePreview();
+      return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      previewImg.src = e.target.result;
+      previewWrap.style.display = 'block';
+      btnRemovePreview.style.display = 'flex';
+      btnRemoveImg.style.display = 'inline-block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  btnRemoveImg.addEventListener('click', clearFile);
+  btnRemovePreview.addEventListener('click', clearFile);
+
+  function clearFile() {
+    fileInput.value = '';
+    previewImg.src = '';
+    hidePreview();
+  }
+
+  function hidePreview() {
+    previewWrap.style.display = 'none';
+    btnRemovePreview.style.display = 'none';
+    btnRemoveImg.style.display = 'none';
+  }
+
+  /* Submit */
+  var form = document.getElementById('formCek');
+  var resultSection = document.getElementById('resultSection');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var adaGambar = fieldState.gambar === 'ada' && fileInput.files.length > 0;
+    var adaJudul = fieldState.judul === 'ada' && document.getElementById('judul').value.trim() !== '';
+    var adaLink = fieldState.link === 'ada' && document.getElementById('link').value.trim() !== '';
+
+    if (!adaGambar && !adaJudul && !adaLink) {
+      alert('Silakan isi minimal satu kolom yang dipilih "Ada".');
+      return;
+    }
+
+    resultSection.classList.add('show');
+    resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+</body>
+</html>
